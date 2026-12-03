@@ -1,0 +1,7 @@
+# make.fun competition kit (downloaded separately, not part of the entry)
+u-shino-name-the-group-chat-between-you-and-the-judge-233d1b39-kit/
+*-kit/
+*.tar.gz
+# local test output
+output/
+out/

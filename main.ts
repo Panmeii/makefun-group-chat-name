@@ -37,6 +37,13 @@ function verify(name: string): void {
   if (roundTripped !== name) fail("name is not clean UTF-8 text");
   // No leading/trailing padding a group chat title would never have.
   if (name !== name.trim()) fail("name has leading or trailing white space");
+  // Must contain at least one real word — a name of only punctuation or
+  // emoji would be a blank joke, not a group chat name.
+  const words = name.split(/[^A-Za-z']+/).filter((w) => w.length > 0);
+  if (words.length === 0) fail("name contains no meaningful word");
+  // The brief is a chat with the Judge AI, so the theme anchor must be
+  // present in the name itself, not only in the commentary around it.
+  if (!/judge/i.test(name)) fail('name must contain "Judge" as the theme anchor');
 }
 
 verify(GROUP_CHAT_NAME);
